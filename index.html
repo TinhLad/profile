@@ -284,9 +284,9 @@
     .shot img { width: 100%; height: auto; transition: transform .3s ease; }
     .shots.single .shot img { aspect-ratio: 16 / 9; }
     .shot a:hover img { transform: scale(1.02); }
-    .shot figcaption { font-size: 13px; line-height: 1.4; color: var(--muted); }
-    .shot figcaption b { color: var(--ink); font-weight: 600; }
-    .shot figcaption span { display: none; }
+    .shot figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .shot figcaption b { display: block; color: var(--ink); font-weight: 600; }
+    .shot figcaption span { display: block; margin-top: 2px; }
     @media (max-width: 1023px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .svc-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
     .svc-icon svg { width: 22px; height: 22px; }
@@ -300,18 +300,26 @@
     .proj:nth-child(n+2) { grid-column: span 4; }
     .proj.featured:nth-last-child(3) ~ .proj { grid-column: span 6; }
     .proj.featured:nth-last-child(2) ~ .proj { grid-column: 1 / -1; }
-    /* Case nổi bật: full chiều ngang, trái = mô tả, phải = số liệu */
-    .proj.featured {
+    /* Case nổi bật & trường hợp chỉ có 2 dự án: full chiều ngang 2 cột cân đối */
+    .proj.featured,
+    .proj.featured:nth-last-child(2) ~ .proj {
       grid-column: 1 / -1; display: grid; align-content: start;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 16px;
     }
-    .proj.featured > * { grid-column: 1; }
-    .proj.featured > .proj-top { grid-row: 1; }
-    .proj.featured > .proj-title { grid-row: 2; }
-    .proj.featured > .proj-summary { grid-row: 3; }
-    .proj.featured > .chips { grid-row: 4; }
-    .proj.featured > .btn { grid-row: 5; align-self: end; justify-self: start; }
-    .proj.featured > .focus-box { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
+    .proj.featured > *,
+    .proj.featured:nth-last-child(2) ~ .proj > * { grid-column: 1; }
+    .proj.featured > .proj-top,
+    .proj.featured:nth-last-child(2) ~ .proj > .proj-top { grid-row: 1; }
+    .proj.featured > .proj-title,
+    .proj.featured:nth-last-child(2) ~ .proj > .proj-title { grid-row: 2; }
+    .proj.featured > .proj-summary,
+    .proj.featured:nth-last-child(2) ~ .proj > .proj-summary { grid-row: 3; }
+    .proj.featured > .chips,
+    .proj.featured:nth-last-child(2) ~ .proj > .chips { grid-row: 4; }
+    .proj.featured > .btn,
+    .proj.featured:nth-last-child(2) ~ .proj > .btn { grid-row: 5; align-self: end; justify-self: start; }
+    .proj.featured > .focus-box,
+    .proj.featured:nth-last-child(2) ~ .proj > .focus-box { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
     .focus-box { background: var(--bg); border-radius: 16px; padding: 18px 20px; }
     .focus-box .label { color: var(--accent-ink); }
     .focus-box ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
@@ -433,7 +441,7 @@
     .award-media.small { --h: 120px; margin-top: 8px; justify-content: flex-start; }
     .award-media { --h: 200px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; background: var(--bg); border-radius: 16px; padding: 14px; }
     .award-media a { display: block; border-radius: 10px; min-width: 0; flex: 0 1 auto; }
-    .award-media img { height: var(--h); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
+    .award-media img { max-height: var(--h); height: auto; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
     .award-meta { font-size: 14px; color: var(--muted); }
     .award p.desc { color: var(--muted); font-size: 15px; }
     .hero-award {
@@ -498,16 +506,22 @@
       .h-focus { grid-column: 4 / span 3; grid-row: 2; }
       .h-status { grid-column: 4 / span 3; grid-row: 3; }
       .h-photo.no-status { grid-row: 2 !important; }
-      .h-years { grid-column: 1 / span 3; grid-row: 4; }
-      .h-team { grid-column: 4 / span 3; grid-row: 4; }
-      .h-tools { grid-column: 1 / -1; grid-row: 5; }
+      .h-years { grid-column: 1 / span 3; }
+      .h-team { grid-column: 4 / span 3; }
+      .h-tools { grid-column: 1 / -1; }
       .about-grid .a-main, .about-grid .a-side { grid-column: 1 / -1; }
       .svc:nth-child(n) { grid-column: span 3; }
       .proj:nth-child(1) { grid-column: 1 / -1; grid-row: auto; }
-      .proj.featured { display: flex; grid-column: 1 / -1; }
-      .proj.featured > *, .proj.featured > .kpis, .proj.featured > .flow, .proj.featured > .proj-metric { align-self: stretch; }
+      .proj.featured,
+      .proj.featured:nth-last-child(2) ~ .proj { display: flex; grid-column: 1 / -1; }
+      .proj.featured > *,
+      .proj.featured > .kpis,
+      .proj.featured > .flow,
+      .proj.featured > .proj-metric,
+      .proj.featured:nth-last-child(2) ~ .proj > * { align-self: stretch; }
       .proj.featured > .proj-metric { margin-top: 0; }
-      .proj.featured > .btn { align-self: flex-start; }
+      .proj.featured > .btn,
+      .proj.featured:nth-last-child(2) ~ .proj > .btn { align-self: flex-start; }
       .proj:nth-child(2), .proj:nth-child(3) { grid-column: span 3; }
       .proj:nth-child(4), .proj:nth-child(n+5) { grid-column: 1 / -1; }
       .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -545,6 +559,8 @@
       .hero { padding: 12px 0 24px; }
       .hero-role { font-size: 16px; }
       .hero-value { font-size: 19px; }
+      .hero-value em { white-space: normal; }
+      .shots { grid-template-columns: minmax(0, 1fr); }
       .h-photo { min-height: 0; aspect-ratio: 4 / 3; max-height: 300px; }
       .h-status { flex-direction: row; align-items: center; }
       .stat { min-height: 0; }
@@ -564,7 +580,7 @@
       .email-row { flex-direction: column; }
       .email-row .btn:last-child { width: 100%; }
       .proj.featured .proj-title { font-size: 22px; }
-      .award-media, .award.featured .award-media { --h: 180px; }
+      .award-media, .award.featured .award-media { --h: 180px; flex-wrap: wrap; }
       .hero-award { min-height: 44px; }
     }
 
@@ -600,10 +616,10 @@
         <a href="#kinh-nghiem">Kinh nghiệm</a>
         <a href="#gioi-thieu">Năng lực</a>
         <a href="#lien-he">Liên hệ</a>
-        <a class="nav-cv" id="navCv" href="/cv.pdf" download>Tải CV</a>
+        <a class="nav-cv" id="navCv" href="./cv.pdf" download="Nguyen-Chi-Tinh-CV.pdf">Tải CV</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-cv" id="headerCv" href="/cv.pdf" download>Tải CV</a>
+        <a class="btn btn-primary btn-sm header-cv" id="headerCv" href="./cv.pdf" download="Nguyen-Chi-Tinh-CV.pdf">Tải CV</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"></button>
       </div>
     </div>
@@ -740,8 +756,8 @@
     location: "TP. Hồ Chí Minh",
     timezone: "GMT+7",
     avatar: "https://tinhlad.github.io/tinhnguyen/portfolio/avatar.jpg",
-    cv: "/cv.pdf",
-    updated: "11/2026",
+    cv: "./cv.pdf",
+    updated: "12/2026",
 
     hero: {
       hello: "Xin chào, tôi là",
@@ -1074,7 +1090,7 @@
         </div>
         <div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="${esc(PROFILE.cv)}" download>${ICONS.download}Tải CV</a>
+            <a class="btn btn-primary" href="${esc(PROFILE.cv)}" download="Nguyen-Chi-Tinh-CV.pdf">${ICONS.download}Tải CV</a>
             <a class="btn btn-ghost" href="${esc(projectHref)}"${extAttrs(projectHref)}>${ICONS.message}Liên hệ qua Zalo</a>
           </div>
           ${has(h.ctaNote) ? `<p class="cta-note">${t(h.ctaNote)}</p>` : ""}
@@ -1266,7 +1282,7 @@
         ${has(C.sub) ? `<p class="sub">${t(C.sub)}</p>` : ""}
         <ul class="contact-list">
           ${has(C.email) ? `<li>${ICONS.mail}<span>Email:</span> ${filled(C.email) ? `<a href="${esc(mailHref)}">${t(C.email)}</a>` : t(C.email)}</li>` : ""}
-          ${has(C.phone) ? `<li>${ICONS.phone}<span>Zalo/SĐT:</span> ${t(C.phone)}</li>` : ""}
+          ${has(C.phone) ? `<li>${ICONS.phone}<span>Zalo/SĐT:</span> ${filled(C.phone) ? `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, ""))}">${t(C.phone)}</a>` : t(C.phone)}</li>` : ""}
           <li>${ICONS.pin}<span>${t(PROFILE.location)} · ${t(PROFILE.timezone)}</span></li>
         </ul>
       </div>
@@ -1278,7 +1294,7 @@
           ${linkBtn(mailHref, "btn-light", ICONS.mail, "Gửi email")}
           <button class="btn btn-outline-light" type="button" id="copyEmail">${ICONS.copy}Sao chép email</button>
         </div>` : ""}
-        <a class="btn btn-outline-light" style="grid-column:1/-1" href="${esc(PROFILE.cv)}" download>${ICONS.download}Tải CV (PDF)</a>
+        <a class="btn btn-outline-light" style="grid-column:1/-1" href="${esc(PROFILE.cv)}" download="Nguyen-Chi-Tinh-CV.pdf">${ICONS.download}Tải CV (PDF)</a>
       </div>`;
   }
 
@@ -1329,8 +1345,13 @@
   }
 
   function closeCase() {
-    if (!modal.open) return;
-    if (typeof modal.close === "function") modal.close(); else modal.removeAttribute("open");
+    if (!modal.open && !modal.hasAttribute("open")) return;
+    if (typeof modal.close === "function") modal.close();
+    else {
+      modal.removeAttribute("open");
+      document.documentElement.classList.remove("modal-open");
+      if (lastTrigger) lastTrigger.focus();
+    }
   }
 
   function initModal() {
@@ -1378,20 +1399,24 @@
     window.matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
 
     const header = $(".site-header");
-    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    // Đánh dấu mục menu đang xem
-    if ("IntersectionObserver" in window) {
-      const links = [...nav.querySelectorAll('a[href^="#"]')];
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`));
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")); if (s && !s.hidden) io.observe(s); });
-    }
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const spyItems = links.map((a) => ({ a, el: document.querySelector(a.getAttribute("href")) })).filter((x) => x.el && !x.el.hidden);
+    const updateActiveNav = () => {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+      if (!spyItems.length) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      let active = atBottom ? spyItems[spyItems.length - 1] : null;
+      if (!active) {
+        const yMark = (header.offsetHeight || 68) + 120;
+        for (const item of spyItems) {
+          if (item.el.getBoundingClientRect().top <= yMark) active = item;
+        }
+      }
+      spyItems.forEach((item) => item.a.classList.toggle("active", item === active));
+    };
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav, { passive: true });
+    updateActiveNav();
   }
 
   let toastTimer;
