@@ -275,8 +275,10 @@
     .services { margin-top: var(--gap); }
     .svc:nth-child(1), .svc:nth-child(2) { grid-column: span 6; }
     .svc:nth-child(n+3) { grid-column: span 12; }
-    .svc.has-shots { grid-column: 1 / -1 !important; }
-    .svc.has-shots + .svc:not(.has-shots) { grid-column: 1 / -1 !important; }
+    .svc.has-shots:has(.svc-more[open]) { grid-column: 1 / -1 !important; }
+    .svc-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .svc-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
+    .svc-more .shots { margin-top: 12px; }
     .shots { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .shots.single { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
     .shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -842,10 +844,10 @@
       {
         icon: "workflow",
         title: "Xây dựng công cụ và tự động hóa báo cáo",
-        desc: "Tôi xây dựng dashboard và công cụ hỗ trợ theo nhu cầu vận hành của đội ngũ, sử dụng AI trong quá trình phát triển. Trọng tâm là tổ chức dữ liệu dễ theo dõi, cập nhật từ Google Sheets và hỗ trợ đánh giá hiệu quả theo từng kênh, sản phẩm hoặc chiến dịch.",
+        desc: "Tôi xây dựng dashboard và công cụ hỗ trợ theo nhu cầu vận hành của đội ngũ, kết nối dữ liệu từ nhiều nguồn qua API, MCP và Google Sheets để theo dõi trực quan, phát hiện chiến dịch chưa hiệu quả và đề xuất phân bổ ngân sách.",
         outputs: [
-          "Dashboard theo dõi chiến dịch",
-          "Báo cáo bán hàng và đối soát doanh thu",
+          "Dashboard theo dõi chiến dịch & đề xuất phân bổ ngân sách",
+          "Báo cáo bán hàng và đối soát chi phí hằng tháng",
           "Công cụ hỗ trợ viết và lên lịch nội dung cho nhiều Fanpage"
         ],
         // Ảnh thực tế đã ẩn doanh thu, chi phí/doanh thu, tên và số lượng tài khoản
@@ -872,23 +874,28 @@
         tags: ["Google Ads", "Facebook Funnel", "Landing page & SEO", "Dashboard CRM/GA4"],
         context: "Dự án nha khoa phục vụ nhóm khách quốc tế. Cần triển khai đồng bộ từ quảng cáo đa kênh, nội dung landing page/social/SEO đến hệ thống đo lường dữ liệu và phối hợp quy trình tư vấn tại chi nhánh.",
         scope: [
-          "Trực tiếp triển khai và tối ưu quảng cáo Google Ads.",
+          "Trực tiếp triển khai và tối ưu quảng cáo Google Ads; đề xuất phân bổ ngân sách theo hiệu quả.",
           "Phối hợp với bộ phận Facebook Ads triển khai quảng cáo theo phễu, bao gồm tiếp cận khách hàng mới và remarketing.",
+          "Tối ưu Google Maps và phối hợp với chi nhánh xin đánh giá thực tế từ khách hàng.",
           "Lên yêu cầu thiết kế cho các ấn phẩm phục vụ hoạt động marketing.",
           "Phối hợp với thực tập sinh Content và Media sản xuất video quảng cáo, nội dung cho các kênh social.",
           "Xây dựng nội dung và cấu trúc landing page phục vụ quảng cáo.",
           "Phối hợp với bộ phận SEO xây dựng nội dung và bộ từ khóa cho nhóm dịch vụ quốc tế."
         ],
         system: [
-          "Xây dựng dashboard tổng hợp, theo dõi và báo cáo số liệu từ CRM, GA4, Google Ads và Pancake.",
+          "Xây dựng dashboard tổng hợp, kết nối và báo cáo số liệu từ nhiều nguồn (CRM, GA4, Google Ads và Pancake) qua API, MCP.",
           "Trao đổi với tư vấn viên và chi nhánh để nắm tình hình khách hàng, từ đó hỗ trợ đánh giá và điều chỉnh hoạt động marketing.",
           "Tham gia đóng góp ý kiến và tư vấn cải thiện quy trình marketing tổng thể: từ thu hút khách hàng, tư vấn, chuyển đổi đến chăm sóc và khuyến khích khách hàng quay lại."
         ],
         role: [
-          "Trực tiếp: Google Ads, nội dung/cấu trúc landing page, lên yêu cầu thiết kế, xây dựng hệ thống dashboard & báo cáo tổng hợp.",
+          "Trực tiếp: Google Ads, đề xuất phân bổ ngân sách, tối ưu Google Maps, nội dung/cấu trúc landing page, lên yêu cầu thiết kế, xây dựng hệ thống dashboard & báo cáo.",
           "Phối hợp: Facebook Ads, thực tập sinh Content, Media, SEO, đội ngũ tư vấn viên và chi nhánh."
         ],
-        results: [],
+        results: [
+          "Tổng thể dashboard trực quan, dễ xem và dễ đánh giá hiệu quả nhờ tổng hợp dữ liệu từ nhiều nguồn qua API, MCP.",
+          "Phát hiện các nhóm chiến dịch có CPA rẻ nhưng không hiệu quả, đồng thời xác định rõ những quốc gia mang lại chuyển đổi tốt để tập trung ngân sách.",
+          "Có cơ sở dữ liệu rõ ràng để đề xuất phân bổ ngân sách và phối hợp chi nhánh tối ưu uy tín Google Maps."
+        ],
         gallery: [
           { src: "./images/dash-lead-domain.jpg", w: 1024, h: 546, caption: "Tỷ trọng form thật theo loại chiến dịch (Search / PMax / Remarketing) và top quốc gia khách hàng (đã ẩn domain)." },
           { src: "./images/dash-lead-campaign.jpg", w: 1024, h: 550, caption: "Dashboard tổng hợp CRM/TVV & Google Ads: theo dõi tỷ lệ chất lượng (CL), lịch đặt và đề xuất ngân sách (đã ẩn chi phí)." },
@@ -921,7 +928,11 @@
           "Trực tiếp: vận hành tài khoản TMĐT, điều phối đơn hàng gửi kho, chạy quảng cáo nội sàn & livestream, báo cáo và đối soát chi phí hằng tháng.",
           "Phối hợp: Media, Content và team dự án triển khai video social, lịch livestream, booking KOL và thiết kế."
         ],
-        results: [],
+        results: [
+          "Tổng thể dashboard trực quan, dễ theo dõi hiệu quả theo tuần, kênh bán và sản phẩm nhờ tổng hợp dữ liệu qua API, MCP.",
+          "Phát hiện sớm các nhóm chiến dịch/kênh có chi phí rẻ nhưng chưa tạo hiệu quả thực tế để điều chỉnh kịp thời.",
+          "Minh bạch hóa công tác đối soát chi phí hằng tháng, nắm rõ chênh lệch giữa phí sàn, đơn hoàn/hủy và hiệu quả thực tế."
+        ],
         gallery: [
           { src: "./images/dash-ecommerce.jpg", w: 1024, h: 487, caption: "Dashboard theo dõi đơn hàng theo tuần và kênh bán Shopee / TikTok (đã ẩn doanh thu, chi phí, tỷ lệ CP/DT & ROAS)." },
           { src: "./images/tiktok-shop.jpg", w: 1024, h: 202, caption: "Vận hành tài khoản bán hàng và quảng cáo cửa hàng trên TikTok Shop Seller Center (đã ẩn tên shop)." }
@@ -937,11 +948,11 @@
         role: "Digital Marketing Executive – Senior Marketing Specialist",
         org: "DN Group · TP. Hồ Chí Minh",
         bullets: [
-          "Triển khai và tối ưu quảng cáo cho nha khoa, thẩm mỹ, đào tạo và dịch vụ.",
-          "Từ tháng 12/2025, phụ trách triển khai, phát triển marketing nha khoa cho khách quốc tế và đề xuất phân bổ ngân sách với Trưởng phòng Marketing.",
-          "Xây cấu trúc nội dung landing page và tối ưu Google Maps.",
-          "Phối hợp Design, Content, Media, Social, SEO và theo dõi đầu ra.",
-          "Quản lý tài khoản sàn thương mại điện tử; xây dashboard theo dõi bán hàng và đối soát doanh thu.",
+          "Trực tiếp triển khai, tối ưu Google Ads; phối hợp Facebook Ads chạy theo phễu và đề xuất phân bổ ngân sách.",
+          "Tối ưu Google Maps và phối hợp với chi nhánh xin đánh giá thực tế; xây dựng nội dung/cấu trúc landing page và phối hợp SEO xây bộ từ khóa dịch vụ quốc tế.",
+          "Lên yêu cầu thiết kế ấn phẩm marketing; phối hợp thực tập sinh Content, Media sản xuất video quảng cáo và nội dung social.",
+          "Vận hành các tài khoản TMĐT ngành mỹ phẩm, điều phối đơn hàng gửi kho, chạy quảng cáo nội sàn/livestream; phối hợp sắp lịch livestream, booking KOL và đối soát chi phí hằng tháng.",
+          "Xây dựng dashboard tổng hợp dữ liệu từ nhiều nguồn qua API, MCP (CRM, GA4, Google Ads, Pancake, sàn TMĐT) giúp phát hiện nhóm chiến dịch CPA rẻ nhưng không hiệu quả và các thị trường hiệu quả; trao đổi cùng tư vấn viên, chi nhánh để cải thiện quy trình tổng thể.",
           "Đạt danh hiệu Nhân viên xuất sắc năm 2024 (Chuyên viên Google Ads)."
         ]
       },
@@ -1173,13 +1184,16 @@
         <p>${t(s.desc)}</p>
         ${has(s.outputs) ? `<ul class="outputs" aria-label="Đầu ra">${s.outputs.map((o) => `<li>${ICONS.check}<span>${t(o)}</span></li>`).join("")}</ul>` : ""}
         ${has(s.shots) ? `
-        <div class="shots${s.shots.length === 1 ? " single" : ""}">
-          ${s.shots.map((x) => `
-          <figure class="shot">
-            <a href="${esc(x.src)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(x.title)}"><img src="${esc(x.src)}" alt="${esc(x.title)}. ${esc(x.desc)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></a>
-            <figcaption><b>${t(x.title)}</b><span>${t(x.desc)}</span></figcaption>
-          </figure>`).join("")}
-        </div>` : ""}
+        <details class="svc-more">
+          <summary>Xem ảnh triển khai (${s.shots.length})</summary>
+          <div class="shots${s.shots.length === 1 ? " single" : ""}">
+            ${s.shots.map((x) => `
+            <figure class="shot">
+              <a href="${esc(x.src)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(x.title)}"><img src="${esc(x.src)}" alt="${esc(x.title)}. ${esc(x.desc)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></a>
+              <figcaption><b>${t(x.title)}</b><span>${t(x.desc)}</span></figcaption>
+            </figure>`).join("")}
+          </div>
+        </details>` : ""}
       </article>`).join("");
     if (!has(svc)) $("#services").hidden = true;
   }
