@@ -280,9 +280,9 @@
     .shots { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .shots.single { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
     .shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .shot a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
-    .shot img { width: 100%; height: auto; transition: transform .3s ease; }
-    .shots.single .shot img { aspect-ratio: 16 / 9; }
+    .shot a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); aspect-ratio: 16 / 10; }
+    .shot img { width: 100%; height: 100%; object-fit: contain; background: #F4F5F7; transition: transform .3s ease; }
+    .shots.single .shot a { aspect-ratio: 16 / 9; }
     .shot a:hover img { transform: scale(1.02); }
     .shot figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
     .shot figcaption b { display: block; color: var(--ink); font-weight: 600; }
@@ -354,10 +354,11 @@
     .highlights li { display: flex; flex-direction: column; }
     .highlights b { font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
     .highlights span { font-size: 13px; color: var(--ink); }
-    .cs-gallery { display: grid; gap: 14px; }
+    .cs-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .cs-gallery figure { margin: 0; }
+    .cs-gallery a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #F4F5F7; aspect-ratio: 16 / 10; }
     .cs-gallery figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
-    .proj-shot img, .cs-img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #141414; }
+    .proj-shot img, .cs-img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .proj-shot figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
     .proj.featured > .proj-shot { grid-column: 1 / -1; grid-row: 7; margin-top: 8px; }
     .proj.featured > .highlights { grid-column: 1 / -1; grid-row: 6; }
@@ -561,6 +562,7 @@
       .hero-value { font-size: 19px; }
       .hero-value em { white-space: normal; }
       .shots { grid-template-columns: minmax(0, 1fr); }
+      .cs-gallery { grid-template-columns: minmax(0, 1fr); }
       .h-photo { min-height: 0; aspect-ratio: 4 / 3; max-height: 300px; }
       .h-status { flex-direction: row; align-items: center; }
       .stat { min-height: 0; }
@@ -813,6 +815,12 @@
           "Phân bổ, điều chỉnh ngân sách theo kênh, thị trường, khu vực",
           "Landing page bám sát nhu cầu của khách và thông điệp quảng cáo",
           "Seeding cộng đồng: thảo luận trong group, bình luận, đánh giá; tạo tương tác ban đầu cho bài viết và livestream"
+        ],
+        shots: [
+          { src: "./images/gads-mcc.jpg", w: 781, h: 924, title: "Quản lý đa tài khoản Google Ads (đã ẩn định danh)", desc: "Cấu trúc tài khoản phụ, nhóm chiến dịch và trạng thái vận hành theo mục tiêu." },
+          { src: "./images/meta-ads.jpg", w: 937, h: 459, title: "Trình quản lý tài sản & quảng cáo Meta", desc: "Tổ chức tài sản doanh nghiệp và tài khoản quảng cáo Facebook/Instagram đa dự án." },
+          { src: "./images/tiktok-ads.jpg", w: 1024, h: 457, title: "TikTok Business Center & Ads Manager", desc: "Quản lý tách biệt tài khoản doanh nghiệp và tài khoản quảng cáo (đã ẩn số lượng & ID)." },
+          { src: "./images/tiktok-shop.jpg", w: 1024, h: 202, title: "Vận hành gian hàng TikTok Shop Seller Center", desc: "Quản lý sản phẩm, tồn kho SKU và quảng cáo cửa hàng trên sàn TMĐT." }
         ]
       },
       {
@@ -823,6 +831,12 @@
           "Sự kiện chuyển đổi trên website, đồng bộ với Google Ads (GA4, Google Tag Manager)",
           "Theo dõi Google Maps (Trang doanh nghiệp) và hiệu quả SEO (Search Console)",
           "Theo dõi tin nhắn WhatsApp, Instagram, Messenger (Pancake)"
+        ],
+        shots: [
+          { src: "./images/gtm-tracking.jpg", w: 1024, h: 473, title: "Google Tag Manager & sự kiện chuyển đổi", desc: "Gắn thẻ Google Ads và kích hoạt FORM - WEB / All Pages đo lường chuyển đổi (đã ẩn ID)." },
+          { src: "./images/ga4-properties.jpg", w: 824, h: 563, title: "Cấu trúc GA4, Google Maps & Search Console", desc: "Tổ chức tài sản đo lường website, Maps chi nhánh và Search Console (đã ẩn tên & ID)." },
+          { src: "./images/ga4-realtime.jpg", w: 1024, h: 482, title: "Theo dõi GA4 Realtime & luồng sự kiện", desc: "Kiểm tra người dùng thực, hành vi scroll, page_view và tương tác trên landing page." },
+          { src: "./images/bi-revenue-source.jpg", w: 1024, h: 479, title: "Phân tích đóng góp theo nguồn khách & quốc gia", desc: "Đối chiếu lượng khách mới/cũ và tăng trưởng YoY/MoM giữa các kênh (đã ẩn số liệu doanh thu)." }
         ]
       },
       {
@@ -834,10 +848,12 @@
           "Báo cáo bán hàng và đối soát doanh thu",
           "Công cụ hỗ trợ viết và lên lịch nội dung cho nhiều Fanpage"
         ],
-        // Ảnh minh họa dùng dữ liệu giả lập — không chứa số liệu hay thông tin nhận diện thật
+        // Ảnh minh họa & ảnh thực tế đã ẩn doanh thu, chi phí/doanh thu, tên và số lượng tài khoản
         shots: [
           { src: "https://tinhlad.github.io/tinhnguyen/portfolio/tools/minh-hoa-dashboard-chien-dich.webp", w: 1600, h: 704, title: "Dashboard theo dõi chiến dịch (dữ liệu minh họa)", desc: "Ghép chi phí với khách tiềm năng chất lượng theo chiến dịch; tự gợi ý tăng, giữ hoặc giảm ngân sách." },
-          { src: "https://tinhlad.github.io/tinhnguyen/portfolio/tools/minh-hoa-dashboard-ban-hang.webp", w: 1600, h: 537, title: "Dashboard bán hàng theo kênh (dữ liệu minh họa)", desc: "Theo dõi theo tuần, kênh bán, sản phẩm; đối soát doanh thu thực nhận từ sàn." }
+          { src: "https://tinhlad.github.io/tinhnguyen/portfolio/tools/minh-hoa-dashboard-ban-hang.webp", w: 1600, h: 537, title: "Dashboard bán hàng theo kênh (dữ liệu minh họa)", desc: "Theo dõi theo tuần, kênh bán, sản phẩm; đối soát doanh thu thực nhận từ sàn." },
+          { src: "./images/dash-lead-campaign.jpg", w: 1024, h: 550, title: "Dashboard đánh giá chất lượng lead & đề xuất ngân sách", desc: "Khớp dữ liệu form với đánh giá TVV để đề xuất tăng, giữ hoặc giảm ngân sách (đã ẩn chi phí)." },
+          { src: "./images/fb-page-manager.jpg", w: 1024, h: 492, title: "Công cụ AI soạn & đăng bài nhiều Fanpage", desc: "Tạo prompt từ dữ liệu bài mẫu, sinh nội dung/ảnh AI và lên lịch đăng hàng loạt (đã ẩn tên & số Page)." }
         ]
       }
     ],
@@ -884,6 +900,12 @@
           "Google Maps: lượt tương tác, cuộc gọi và yêu cầu chỉ đường tăng trong giai đoạn so sánh; lượt nhấp vào website giảm, cần xem xét thêm trong hành trình khách hàng.",
           "Google trở thành kênh chủ lực theo hiệu quả doanh thu; các kênh còn lại được tối ưu theo vai trò riêng.",
           "Kết quả kinh doanh chung còn phụ thuộc vào tư vấn, điều trị và vận hành của phòng khám."
+        ],
+        gallery: [
+          { src: "./images/dash-lead-domain.jpg", w: 1024, h: 546, caption: "Tỷ trọng form thật theo loại chiến dịch (Search / PMax / Remarketing) và top quốc gia khách hàng (đã ẩn domain)." },
+          { src: "./images/dash-lead-campaign.jpg", w: 1024, h: 550, caption: "Theo dõi tỷ lệ chất lượng (CL), lịch đặt và đề xuất tối ưu ngân sách theo chiến dịch (đã ẩn chi phí)." },
+          { src: "./images/ga4-home-intl.jpg", w: 1024, h: 460, caption: "Báo cáo GA4 phân bố người dùng theo quốc gia và nguồn phiên Paid Search." },
+          { src: "./images/ga4-attribution.jpg", w: 1024, h: 381, caption: "Lộ trình phân bổ sự kiện chuyển đổi trên GA4 (đã ẩn tên chiến dịch & cột doanh thu)." }
         ]
       },
       {
@@ -909,7 +931,11 @@
         role: [
           "Trực tiếp quản lý tài khoản, triển khai quảng cáo, xây dựng và vận hành dashboard."
         ],
-        results: []
+        results: [],
+        gallery: [
+          { src: "./images/dash-ecommerce.jpg", w: 1024, h: 487, caption: "Dashboard theo dõi đơn hàng theo tuần và kênh bán Shopee / TikTok (đã ẩn doanh thu, chi phí, tỷ lệ CP/DT & ROAS)." },
+          { src: "./images/tiktok-shop.jpg", w: 1024, h: 202, caption: "Quản lý sản phẩm và quảng cáo gian hàng trên TikTok Shop Seller Center (đã ẩn tên shop)." }
+        ]
       }
     ],
 
@@ -1337,7 +1363,8 @@
       caseBlock("Phạm vi triển khai", p.scope) +
       caseBlock("Hệ thống báo cáo", p.system) +
       caseBlock("Vai trò & phối hợp", p.role) +
-      caseBlock("Thay đổi sau triển khai", p.results, "result");
+      caseBlock("Thay đổi sau triển khai", p.results, "result") +
+      (has(p.gallery) ? `<div class="cs-block cs-wide"><p class="label">Hình ảnh triển khai (đã ẩn số liệu &amp; định danh)</p><div class="cs-gallery">${p.gallery.map((im) => `<figure><a href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Xem ảnh lớn: ${esc(im.caption)}"><img class="cs-img" src="${esc(im.src)}" alt="${esc(im.caption)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"></a><figcaption>${t(im.caption)}</figcaption></figure>`).join("")}</div></div>` : "");
     $("#caseModalBody").scrollTop = 0;
     document.documentElement.classList.add("modal-open");
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
