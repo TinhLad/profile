@@ -276,9 +276,17 @@
     .svc:nth-child(1), .svc:nth-child(2) { grid-column: span 6; }
     .svc:nth-child(n+3) { grid-column: span 12; }
     .svc.has-shots:has(.svc-more[open]) { grid-column: 1 / -1 !important; }
-    .svc-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .svc-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
-    .svc-more .shots { margin-top: 12px; }
+    .svc-more { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .svc-more summary, .award-more summary {
+      list-style: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-ink);
+      background: var(--accent-soft); padding: 8px 16px; border-radius: 999px; min-height: 40px;
+      display: inline-flex; align-items: center; gap: 8px; user-select: none; transition: background-color .2s;
+    }
+    .svc-more summary::-webkit-details-marker, .award-more summary::-webkit-details-marker { display: none; }
+    .svc-more summary:hover, .award-more summary:hover { background: #DCE6FD; }
+    .svc-more summary::before, .award-more summary::before { content: "▸"; font-size: 13px; transition: transform .2s ease; }
+    .svc-more[open] summary::before, .award-more[open] summary::before { transform: rotate(90deg); }
+    .svc-more .shots { margin-top: 14px; }
     .shots { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .shots.single { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
     .shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -440,7 +448,6 @@
     .award.featured .award-media { --h: 190px; flex-wrap: nowrap; }
     .award.featured .award-media a { flex: 0 1 auto; }
     .award-more { margin-top: 12px; }
-    .award-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
     .award-media.small { --h: 120px; margin-top: 8px; justify-content: flex-start; }
     .award-media { --h: 200px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; background: var(--bg); border-radius: 16px; padding: 14px; }
     .award-media a { display: block; border-radius: 10px; min-width: 0; flex: 0 1 auto; }
@@ -1185,7 +1192,7 @@
         ${has(s.outputs) ? `<ul class="outputs" aria-label="Đầu ra">${s.outputs.map((o) => `<li>${ICONS.check}<span>${t(o)}</span></li>`).join("")}</ul>` : ""}
         ${has(s.shots) ? `
         <details class="svc-more">
-          <summary>Xem ảnh triển khai (${s.shots.length})</summary>
+          <summary>Xem thêm hình ảnh (${s.shots.length})</summary>
           <div class="shots${s.shots.length === 1 ? " single" : ""}">
             ${s.shots.map((x) => `
             <figure class="shot">
